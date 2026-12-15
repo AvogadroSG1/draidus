@@ -351,7 +351,7 @@ bd prime                # Refresh Beads context
 
 ### Issue tracker
 
-Issues are tracked in Beads (`bd` CLI, local Dolt database under `.beads/`). See `docs/agents/issue-tracker.md`.
+- Issue tracker adapter (Beads CRUD, Wayfinding, and `kandev:ready` Execution Handoff): [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md)
 
 ### Triage labels
 
