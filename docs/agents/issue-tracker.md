@@ -5,6 +5,7 @@ Issues and specs for this repo live in [Beads](https://github.com/gastownhall/be
 ## Conventions
 
 - **Create an issue**: `bd create "<title>" -t <bug|feature|task|epic|chore|spike> --body-file - <<'EOF' ... EOF`. Add `-l <label,label>` for labels, `-p <0-4>` for priority (0 = highest), and `--parent <id>` for a child.
+- Write Work Item acceptance criteria using `--acceptance "Given ... When ... Then ..."` in Given/When/Then form.
 - **Read an issue**: `bd show <id> --json --include-comments`.
 - **List issues**: `bd list --status open --json`, filtered with `-l <label>` (AND), `--label-any <label>` (OR), or `--parent <id>`. `bd list --all` includes closed issues.
 - **Make an issue a sub-issue of a parent**: `bd create --parent <parent> ...`, or `bd update <child> --parent <parent>` afterwards.
@@ -12,8 +13,12 @@ Issues and specs for this repo live in [Beads](https://github.com/gastownhall/be
 - **Apply / remove labels**: `bd update <id> --add-label "..."` / `--remove-label "..."`.
 - **Blocking**: `bd dep add <blocked-id> <blocker-id>`. `bd ready` shows only issues with no open blockers.
 - **Close**: `bd close <id> --reason "..."`.
+- **Claim**: `bd update <id> --claim`.
+- **Sync**: `bd dolt push` when authorized.
 
-Beads tracks issues, not pull requests. There is no PR triage surface.
+## Pull requests
+
+Beads tracks issues; GitHub hosts code and pull requests. A pull request is not a separate issue-triage surface.
 
 ## When a skill says "publish to the issue tracker"
 
@@ -33,3 +38,8 @@ Used by `/wayfinder`. The **map** is a single epic, and each **child** bead is o
 - **Frontier query**: `bd ready --parent <map-id> --unassigned --json`. This excludes blocked, in-progress, and claimed beads. The first result wins.
 - **Claim**: `bd update <id> --claim`, the session's first write. It sets the assignee and moves the status to `in_progress`.
 - **Resolve**: `bd comment <id> --stdin` with the answer, then `bd close <id> --reason "..."`, then append a context pointer (gist + bead ID) to the map's Decisions-so-far with `bd update <map-id> --body-file -`.
+- **Out of scope**: close the child with a reason and record that decision on the map.
+
+## Execution Handoff
+
+When a map reaches its destination, offer `/to-spec` → `/to-tickets`. Once an Execution Epic and its child Work Items are published, or a standalone parentless Work Item with Given/When/Then `--acceptance` is ready, explicitly ask the user before applying `kandev:ready` to the epic or standalone item. `ready-for-agent` is applied automatically by planning skills and is distinct from dispatch authorization; never treat it as `kandev:ready`.
